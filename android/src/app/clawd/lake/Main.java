@@ -5,70 +5,40 @@ import android.app.WallpaperManager;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
-import android.view.Gravity;
 import android.view.View;
-import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import android.widget.Button;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
 import android.widget.Toast;
 
 /** Xem cảnh toàn màn hình, chỉnh cài đặt, đặt làm hình nền. */
-public class Main extends Activity implements View.OnClickListener {
+public class Main extends Activity {
     private WebView web;
-    private Button set, sound;
     private SharedPreferences prefs;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         prefs = getSharedPreferences("wall", MODE_PRIVATE);
         FrameLayout root = new FrameLayout(this);
-        web = Page.make(this, "");
+        web = Page.make(this, "", new Bridge());
         web.setWebViewClient(new WebViewClient() {
             @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) { recreate(); return true; }
         });
         root.addView(web, new FrameLayout.LayoutParams(-1, -1));
-        LinearLayout bar = new LinearLayout(this);
-        set = button("Đặt làm hình nền", 0xffb4603f);
-        sound = button("", 0xff2a2735);
-        LinearLayout.LayoutParams a = new LinearLayout.LayoutParams(0, dp(52), 1), c = new LinearLayout.LayoutParams(0, dp(52), 1);
-        a.rightMargin = dp(10);
-        bar.addView(set, a);
-        bar.addView(sound, c);
-        FrameLayout.LayoutParams p = new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM);
-        p.setMargins(dp(16), 0, dp(16), dp(28));
-        root.addView(bar, p);
         setContentView(root);
-        label();
     }
-    private int dp(int v) { return Math.round(v * getResources().getDisplayMetrics().density); }
-    private Button button(String t, int color) {
-        Button b = new Button(this);
-        GradientDrawable g = new GradientDrawable();
-        g.setColor(color);
-        g.setStroke(dp(3), 0xff100f18);
-        b.setBackground(g);
-        b.setText(t);
-        b.setAllCaps(false);
-        b.setTextSize(15);
-        b.setTextColor(0xfff2e6d8);
-        b.setPadding(dp(6), 0, dp(6), 0);
-        b.setOnClickListener(this);
-        return b;
-    }
-    private void label() { sound.setText(prefs.getBoolean("sound", false) ? "Tiếng hình nền: bật" : "Tiếng hình nền: tắt"); }
-
-    @Override public void onClick(View v) {
-        if (v == sound) {
-            prefs.edit().putBoolean("sound", !prefs.getBoolean("sound", false)).apply();
-            label();
-            return;
+    /** Các nút trong bảng cài đặt của trang gọi vào đây (chạy ngoài luồng giao diện). */
+    private final class Bridge {
+        @JavascriptInterface public boolean sound() { return prefs.getBoolean("sound", false); }
+        @JavascriptInterface public void setSound(boolean on) { prefs.edit().putBoolean("sound", on).apply(); }
+        @JavascriptInterface public void setWallpaper() {
+            runOnUiThread(new Runnable() { @Override public void run() { choose(); } });
         }
+    }
+    private void choose() {
         try {
             startActivity(new Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER)
                 .putExtra(WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT, new ComponentName(this, Wall.class)));

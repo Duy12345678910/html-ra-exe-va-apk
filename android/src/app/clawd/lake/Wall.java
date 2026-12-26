@@ -44,7 +44,7 @@ public class Wall extends WallpaperService {
                 display = dm.createVirtualDisplay("clawd-lake", w, h, getResources().getDisplayMetrics().densityDpi,
                     getSurfaceHolder().getSurface(), DisplayManager.VIRTUAL_DISPLAY_FLAG_OWN_CONTENT_ONLY);
                 screen = new Presentation(Wall.this, display.getDisplay(), R.style.Full);
-                web = Page.make(screen.getContext(), "#wall");
+                web = Page.make(screen.getContext(), "#wall", null);
                 web.setWebViewClient(new WebViewClient() {
                     @Override public void onPageFinished(WebView v, String u) { apply(); }
                     @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {

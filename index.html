@@ -22,12 +22,14 @@ button:hover{color:#eda27f}
 #panel p{margin:0 0 6px;color:#b9ab9f}
 .row{display:grid;grid-template-columns:minmax(0,1fr) 44px 118px 44px;align-items:center;border-top:2px solid #2a2735}
 .row output{text-align:center}
+#app[hidden]{display:none}
+#setwall{width:100%;height:48px;margin-top:8px;background:#b4603f;color:#fff3e6;border:3px solid #100f18}
 </style>
 </head>
 <body>
 <canvas id="c" role="img" aria-label="Cảnh pixel: xưởng gỗ nhỏ bên hồ, Clawd đi dạo, bầu trời theo giờ thực"></canvas>
 <button id="gear" aria-label="Cài đặt" aria-expanded="false" aria-controls="panel"><svg width="24" height="24" viewBox="0 0 12 12" fill="currentColor" shape-rendering="crispEdges"><path d="M5 0h2v2H5zM5 10h2v2H5zM0 5h2v2H0zM10 5h2v2h-2zM1 1h2v2H1zM9 1h2v2H9zM1 9h2v2H1zM9 9h2v2H9zM3 2h6v1h1v6H9v1H3V9H2V3h1zM5 4v1H4v2h1v1h2V7h1V5H7V4z" fill-rule="evenodd"/></svg></button>
-<section id="panel" aria-label="Cài đặt hình nền" hidden><p id="status"></p><div id="rows"></div></section>
+<section id="panel" aria-label="Cài đặt hình nền" hidden><p id="status"></p><div id="rows"></div><div id="app" hidden><div class="row"><span>Tiếng hình nền</span><button id="snd-dn" aria-label="Tiếng hình nền: đổi">◄</button><output id="snd-v"></output><button id="snd-up" aria-label="Tiếng hình nền: đổi">►</button></div><button id="setwall">Đặt làm hình nền</button></div></section>
 <script>
 {
 'use strict';
@@ -409,6 +411,10 @@ function set(k,v){const o=S[k];put(k,v);if(S[k]===o)return;save(KEY,S);calcSun()
 $('rows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,[lo,hi]=LIM[k];let v=S[k]+ +b.dataset.d;if(ROWS.find(r=>r[0]===k)[3])v=v>hi?lo:v<lo?hi:v;set(k,v);audioOn();sfx.plink()});
 const toggle=o=>{$('panel').hidden=!o;$('gear').setAttribute('aria-expanded',o);if(o)status()};
 $('gear').onclick=()=>{audioOn();toggle($('panel').hidden)};addEventListener('keydown',e=>e.key==='Escape'&&toggle(false));
+
+/* ───────── App Android: hai mục chỉ có trong APK ───────── */
+if(window.App){const lab=()=>$('snd-v').textContent=App.sound()?'Bật':'Tắt',flip=()=>{App.setSound(!App.sound());lab()};
+  $('app').hidden=false;lab();$('snd-dn').onclick=$('snd-up').onclick=flip;$('setwall').onclick=()=>App.setWallpaper()}
 
 /* ───────── Lively Wallpaper ───────── */
 // Lively gửi lại mọi giá trị mỗi lần mở: chỉ áp dụng khi giá trị đó thực sự vừa được đổi trong Lively.

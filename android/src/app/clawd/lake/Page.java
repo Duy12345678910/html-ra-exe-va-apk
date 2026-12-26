@@ -6,7 +6,7 @@ import android.webkit.WebView;
 
 /** WebView đã cấu hình sẵn, chỉ nạp trang nằm trong app. */
 final class Page {
-    static WebView make(Context c, String hash) {
+    static WebView make(Context c, String hash, Object app) {
         WebView w = new WebView(c);
         WebSettings s = w.getSettings();
         s.setJavaScriptEnabled(true);
@@ -16,6 +16,7 @@ final class Page {
         w.setBackgroundColor(0xff0d1428);
         w.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
         w.setVerticalScrollBarEnabled(false);
+        if (app != null) w.addJavascriptInterface(app, "App");
         w.loadUrl("file:///android_asset/index.html" + hash);
         return w;
     }
