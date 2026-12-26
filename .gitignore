@@ -1,0 +1,11 @@
+# Sản phẩm build
+*.apk
+*.exe
+*.zip
+*.idsig
+bin/
+obj/
+# Khoá ký và bí mật
+*.jks
+*.keystore
+.env*

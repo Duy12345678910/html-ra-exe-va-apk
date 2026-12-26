@@ -1,0 +1,2 @@
+<resources><string name="app">Hồ nước của Clawd</string><string name="desc">Cảnh pixel bên hồ, trời và thời tiết theo giờ thực</string><color name="bg">#1c2a50</color>
+<style name="Full" parent="@android:style/Theme.Material.NoActionBar"><item name="android:windowBackground">@color/bg</item></style></resources>

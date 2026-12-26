@@ -1,0 +1,102 @@
+{
+  "city": {
+    "type": "dropdown",
+    "text": "Thành phố",
+    "value": 0,
+    "items": [
+      "Hà Nội",
+      "Hải Phòng",
+      "Hạ Long",
+      "Đà Nẵng",
+      "Nha Trang",
+      "Đà Lạt",
+      "TP. HCM",
+      "Cần Thơ",
+      "Phú Quốc"
+    ]
+  },
+  "wx": {
+    "type": "dropdown",
+    "text": "Thời tiết",
+    "value": 0,
+    "items": [
+      "Thực tế",
+      "Quang",
+      "Có mây",
+      "U ám",
+      "Mưa",
+      "Dông",
+      "Sương mù",
+      "Tuyết"
+    ]
+  },
+  "hour": {
+    "type": "dropdown",
+    "text": "Giờ",
+    "value": 0,
+    "items": [
+      "Giờ thực",
+      "Xem 0:00",
+      "Xem 1:00",
+      "Xem 2:00",
+      "Xem 3:00",
+      "Xem 4:00",
+      "Xem 5:00",
+      "Xem 6:00",
+      "Xem 7:00",
+      "Xem 8:00",
+      "Xem 9:00",
+      "Xem 10:00",
+      "Xem 11:00",
+      "Xem 12:00",
+      "Xem 13:00",
+      "Xem 14:00",
+      "Xem 15:00",
+      "Xem 16:00",
+      "Xem 17:00",
+      "Xem 18:00",
+      "Xem 19:00",
+      "Xem 20:00",
+      "Xem 21:00",
+      "Xem 22:00",
+      "Xem 23:00"
+    ]
+  },
+  "amb": {
+    "type": "slider",
+    "text": "Âm thanh nền",
+    "value": 4,
+    "min": 0,
+    "max": 10,
+    "step": 1,
+    "tick": 10
+  },
+  "sfx": {
+    "type": "slider",
+    "text": "Tiếng khi bấm",
+    "value": 5,
+    "min": 0,
+    "max": 10,
+    "step": 1,
+    "tick": 10
+  },
+  "dim": {
+    "type": "slider",
+    "text": "Giảm sáng",
+    "value": 1,
+    "min": 0,
+    "max": 5,
+    "step": 1,
+    "tick": 5
+  },
+  "fps": {
+    "type": "dropdown",
+    "text": "Tốc độ hình",
+    "value": 1,
+    "items": [
+      "12 hình/s",
+      "20 hình/s",
+      "30 hình/s"
+    ]
+  }
+}
