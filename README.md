@@ -9,6 +9,12 @@ Hình nền động pixel "Hồ nước của Clawd": trời theo giờ thực, 
 | Android (APK) | `android/` | Build và ký được, chưa thử trên máy thật |
 | Windows (EXE) | `windows/` | Đã thử khởi động và gắn vào desktop bằng Wine, chưa thử trên Windows thật |
 
+## Tải về
+
+- [Windows 10/11 64-bit (EXE)](https://github.com/Duy12345678910/html-ra-exe-va-apk/raw/main/download/Clawd_Wallpaper.exe)
+- [Android 6 trở lên (APK)](https://github.com/Duy12345678910/html-ra-exe-va-apk/raw/main/download/Clawd_Wallpaper.apk)
+- [Lively Wallpaper (ZIP)](https://github.com/Duy12345678910/html-ra-exe-va-apk/raw/main/download/Clawd_Wallpaper_Lively.zip)
+
 ## Build
 
 Lively: nén `index.html`, `LivelyInfo.json`, `LivelyProperties.json`, `thumbnail.jpg` thành một file zip rồi kéo vào Lively.

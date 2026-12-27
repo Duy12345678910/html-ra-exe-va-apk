@@ -9,3 +9,8 @@ obj/
 *.jks
 *.keystore
 .env*
+
+# Bản cài đặt được đưa lên có chủ ý
+!download/*.exe
+!download/*.apk
+!download/*.zip
