@@ -7,7 +7,7 @@ Hình nền động pixel "Hồ nước của Clawd": trời theo giờ thực, 
 | HTML | `index.html` | Đã chạy thử bằng Chromium |
 | Lively Wallpaper | `LivelyInfo.json`, `LivelyProperties.json`, `thumbnail.jpg` | Chưa thử trong Lively |
 | Android (APK) | `android/` | Build và ký được, chưa thử trên máy thật |
-| Windows (EXE) | `windows/` | Biên dịch được, chưa chạy thử, làm tiếp sau |
+| Windows (EXE) | `windows/` | Đã thử khởi động và gắn vào desktop bằng Wine, chưa thử trên Windows thật |
 
 ## Build
 
