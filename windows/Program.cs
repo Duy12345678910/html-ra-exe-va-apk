@@ -83,11 +83,40 @@ namespace ClawdLake
             m.Items.Add("Cài đặt (giờ, thời tiết, âm thanh…)", null, (s, e) => Js("host.settings()"));
             var p = new ToolStripMenuItem("Tạm dừng") { CheckOnClick = true }; p.CheckedChanged += (s, e) => { userPause = p.Checked; Watch(); }; m.Items.Add(p);
             var a = new ToolStripMenuItem("Chạy cùng Windows") { CheckOnClick = true };
-            using (var k = Registry.CurrentUser.OpenSubKey(RunKey)) a.Checked = k?.GetValue(RunName) != null;
-            a.CheckedChanged += (s, e) => { using (var k = Registry.CurrentUser.CreateSubKey(RunKey)) { if (a.Checked) k.SetValue(RunName, "\"" + Application.ExecutablePath + "\""); else k.DeleteValue(RunName, false); } };
+            a.Checked = InitStartup();
+            a.CheckedChanged += (s, e) => SetStartup(a.Checked);
             m.Items.Add(a); m.Items.Add(new ToolStripSeparator());
             m.Items.Add("Thoát", null, (s, e) => Close());
             tray.Icon = Icon; tray.Text = "Hồ nước của Clawd"; tray.ContextMenuStrip = m; tray.Visible = true;
+        }
+
+        /// Lần mở đầu tiên: tự bật chạy cùng Windows. Những lần sau giữ đúng lựa chọn của người dùng.
+        static bool InitStartup()
+        {
+            try
+            {
+                using (var own = Registry.CurrentUser.CreateSubKey(@"Software\ClawdLake"))
+                using (var k = Registry.CurrentUser.CreateSubKey(RunKey))
+                {
+                    bool on = own.GetValue("StartupSet") == null || k.GetValue(RunName) != null;
+                    if (on) SetStartup(true);
+                    own.SetValue("StartupSet", 1);
+                    return on;
+                }
+            }
+            catch (Exception x) { Program.Log(x); return false; }
+        }
+        /// Đăng ký một bản sao ở chỗ cố định, để xoá hay dời file tải về cũng không hỏng.
+        static void SetStartup(bool on)
+        {
+            using (var k = Registry.CurrentUser.CreateSubKey(RunKey))
+            {
+                if (!on) { k.DeleteValue(RunName, false); return; }
+                string me = Application.ExecutablePath, copy = Path.Combine(Program.Dir, "Clawd_Wallpaper.exe");
+                if (!string.Equals(me, copy, StringComparison.OrdinalIgnoreCase))
+                    try { File.Copy(me, copy, true); } catch (Exception x) when (x is IOException || x is UnauthorizedAccessException) { Program.Log(x); if (!File.Exists(copy)) copy = me; }
+                k.SetValue(RunName, "\"" + copy + "\"");
+            }
         }
 
         protected override async void OnLoad(EventArgs e)
@@ -95,6 +124,8 @@ namespace ClawdLake
             base.OnLoad(e);
             try
             {
+                // Vừa đăng nhập: đợi Explorer dựng xong desktop
+                for (int i = 0; !window && i < 60 && Native.FindWindow("Progman", null) == IntPtr.Zero; i++) await System.Threading.Tasks.Task.Delay(500);
                 if (!window) Attach();
                 var opt = new CoreWebView2EnvironmentOptions("--autoplay-policy=no-user-gesture-required --disable-features=CalculateNativeWinOcclusion");
                 var env = await CoreWebView2Environment.CreateAsync(null, Path.Combine(Program.Dir, "data"), opt);

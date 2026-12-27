@@ -22,3 +22,5 @@ Khoá ký được tạo ở `$OUT/key.jks`, không lưu trong repo. Hãy giữ 
 Windows (.NET SDK 8, máy chạy cần WebView2 Runtime):
 
     dotnet build windows -c Release
+
+Lần mở đầu tiên, bản Windows tự chép mình vào `%LOCALAPPDATA%\ClawdLake` và bật chạy cùng Windows (`HKCU\...\Run`). Tắt bằng menu của biểu tượng cạnh đồng hồ.
